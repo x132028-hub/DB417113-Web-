@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="siteTitle">聖傑個人網站</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f8f9fa;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --border-soft: #e4e4e7;
+      --accent: #0f172a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
+        "Hiragino Sans", "Yu Gothic", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* 簡約導覽列 */
+    .navbar-minimal {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-main);
+    }
+
+    /* 區塊間距 */
+    section {
+      padding: 5.5rem 0;
+    }
+
+    .hero-section {
+      padding-top: 7.5rem;
+      padding-bottom: 5.5rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    /* 卡片與標籤 */
+    .clean-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .clean-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .timeline-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      margin-top: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    /* 右下角 I18N 浮動切換器 */
+    .i18n-switcher {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 1080;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 0.28rem;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .i18n-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .i18n-btn:hover {
+      color: var(--text-main);
+      background-color: var(--bg-subtle);
+    }
+
+    .i18n-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      background-color: var(--bg-subtle);
+      padding: 2.5rem 0 5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-minimal sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-semibold text-dark d-flex align-items-center gap-2" href="#home">
+        <i class="bi bi-layers"></i>
+        <span data-i18n="brandName">聖傑個人網站</span>
+      </a>
+      <button
+        class="navbar-toggler border-0"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+        <ul class="navbar-nav gap-lg-3">
+          <li class="nav-item">
+            <a class="nav-link" href="#home" data-i18n="navHome">首頁</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about" data-i18n="navAbout">關於我們</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact" data-i18n="navContact">聯絡我們</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 首頁 -->
+  <header id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-8">
+          <div class="section-label mb-3" data-i18n="heroBadge">PORTFOLIO · 個人作品集</div>
+          <h1 class="display-4 fw-bold tracking-tight mb-4" data-i18n="heroTitle">
+            聖傑個人網站
+          </h1>
+          <p class="lead text-secondary mb-4" data-i18n="heroSubtitle">
+            結合 3 年倉管收貨實務、電腦硬體裝修乙級／丙級證照，以及 C++、C#、PHP 程式開發能力的跨領域個人作品集。
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#about" class="btn btn-dark px-4 py-2.5 rounded-pill" data-i18n="ctaAbout">
+              關於我們
+            </a>
+            <a href="#contact" class="btn btn-outline-dark px-4 py-2.5 rounded-pill" data-i18n="ctaContact">
+              聯絡我們
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="clean-card p-4">
+            <div class="d-flex flex-column gap-3">
+              <div class="d-flex justify-content-between align-items-center border-bottom pb-3">
+                <span class="text-secondary small" data-i18n="statExpLabel">倉管收貨經驗</span>
+                <span class="fw-bold fs-5" data-i18n="statExpValue">3 年</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center border-bottom pb-3">
+                <span class="text-secondary small" data-i18n="statGradLabel">大學畢業年份</span>
+                <span class="fw-bold fs-5">2024</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-secondary small" data-i18n="statCertLabel">硬體裝修證照</span>
+                <span class="fw-bold fs-5" data-i18n="statCertValue">乙級 + 丙級</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 關於我們 -->
+  <section id="about">
+    <div class="container">
+      <div class="mb-5">
+        <div class="section-label mb-2" data-i18n="aboutLabel">ABOUT</div>
+        <h2 class="h2 fw-bold" data-i18n="aboutTitle">關於我們</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- 學歷 -->
+        <div class="col-lg-6">
+          <div class="clean-card p-4 p-md-5 h-100">
+            <h3 class="h5 fw-bold mb-4 d-flex align-items-center gap-2">
+              <i class="bi bi-mortarboard"></i>
+              <span data-i18n="eduTitle">學歷背景</span>
+            </h3>
+            <div class="d-flex flex-column gap-4">
+              <div class="d-flex gap-3">
+                <div class="timeline-dot"></div>
+                <div>
+                  <div class="fw-semibold" data-i18n="uniName">勤益科技大學</div>
+                  <div class="text-secondary small" data-i18n="uniGrad">畢業年份：2024</div>
+                </div>
+              </div>
+              <div class="d-flex gap-3">
+                <div class="timeline-dot"></div>
+                <div>
+                  <div class="fw-semibold" data-i18n="hsName">大甲高工</div>
+                  <div class="text-secondary small" data-i18n="hsDesc">高中階段</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 工作經歷 -->
+        <div class="col-lg-6">
+          <div class="clean-card p-4 p-md-5 h-100">
+            <h3 class="h5 fw-bold mb-4 d-flex align-items-center gap-2">
+              <i class="bi bi-briefcase"></i>
+              <span data-i18n="workTitle">工作經歷</span>
+            </h3>
+            <div class="d-flex gap-3">
+              <div class="timeline-dot"></div>
+              <div>
+                <div class="fw-semibold fs-6" data-i18n="companyName">明昌國際</div>
+                <div class="text-secondary small mb-2">
+                  <span data-i18n="roleName">倉管員</span> · <span data-i18n="tenureText">任職 3 年</span>
+                </div>
+                <p class="text-secondary mb-0" data-i18n="workDesc">
+                  主要負責倉庫收貨作業、核對品項與數量，維持現場進出貨流暢與帳料一致。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 專屬技能 -->
+        <div class="col-lg-6">
+          <div class="clean-card p-4 p-md-5 h-100">
+            <h3 class="h5 fw-bold mb-4 d-flex align-items-center gap-2">
+              <i class="bi bi-code-slash"></i>
+              <span data-i18n="skillsTitle">專屬技能</span>
+            </h3>
+            <p class="text-secondary small mb-3" data-i18n="skillsDesc">
+              具備多語言程式開發基礎，可支援工具開發、系統維護與自動化腳本應用。
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="skill-pill"><i class="bi bi-terminal"></i> C++</span>
+              <span class="skill-pill"><i class="bi bi-terminal"></i> C#</span>
+              <span class="skill-pill"><i class="bi bi-code"></i> PHP</span>
+              <span class="skill-pill" data-i18n="skillMore">等程式語言</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 專業證照 -->
+        <div class="col-lg-6">
+          <div class="clean-card p-4 p-md-5 h-100">
+            <h3 class="h5 fw-bold mb-4 d-flex align-items-center gap-2">
+              <i class="bi bi-patch-check"></i>
+              <span data-i18n="certTitle">專業證照</span>
+            </h3>
+            <p class="text-secondary small mb-3" data-i18n="certDesc">
+              熟稔電腦組裝、故障排除、系統建置與周邊硬體維護。
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="skill-pill" data-i18n="certB">電腦硬體裝修乙級</span>
+              <span class="skill-pill" data-i18n="certC">電腦硬體裝修丙級</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 聯絡我們 -->
+  <section id="contact" class="bg-light border-top">
+    <div class="container">
+      <div class="mb-5">
+        <div class="section-label mb-2" data-i18n="contactLabel">CONTACT</div>
+        <h2 class="h2 fw-bold" data-i18n="contactTitle">聯絡我們</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="clean-card p-4 p-md-5 h-100 d-flex flex-column gap-4">
+            <div>
+              <div class="text-secondary small mb-1" data-i18n="phoneLabel">電話</div>
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <a href="tel:0910021918" class="fw-semibold text-dark text-decoration-none fs-5">
+                  0910021918
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-secondary rounded-pill"
+                  onclick="copyText('0910021918')"
+                  data-i18n="copyBtn"
+                >
+                  複製
+                </button>
+              </div>
+            </div>
+
+            <div class="border-top pt-4">
+              <div class="text-secondary small mb-1" data-i18n="emailLabel">電子郵件</div>
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <a href="mailto:x132028@gmail.com" class="fw-semibold text-dark text-decoration-none text-break">
+                  x132028@gmail.com
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-secondary rounded-pill"
+                  onclick="copyText('x132028@gmail.com')"
+                  data-i18n="copyBtn"
+                >
+                  複製
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="clean-card p-4 p-md-5">
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" data-i18n="formName">姓名</label>
+                  <input type="text" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" data-i18n="formEmail">電子郵件</label>
+                  <input type="email" class="form-control" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label" data-i18n="formMessage">訊息內容</label>
+                  <textarea class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-dark px-4 py-2 rounded-pill" data-i18n="formSubmit">
+                    送出訊息
+                  </button>
+                </div>
+              </div>
+            </form>
+            <div id="formAlert" class="alert alert-success mt-3 d-none mb-0" role="alert" data-i18n="formSuccess">
+              感謝您的來信，訊息已於本機完成填寫確認（可直接寄信至 x132028@gmail.com）。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer>
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-secondary small">
+      <span data-i18n="brandName">聖傑個人網站</span>
+      <span>© 2026 Sheng-Jie. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- 右下角 I18N 即時切換器 -->
+  <div class="i18n-switcher" role="group" aria-label="Language switcher">
+    <button type="button" class="i18n-btn active" data-lang="zh-Hant" aria-pressed="true">繁中</button>
+    <button type="button" class="i18n-btn" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" class="i18n-btn" data-lang="ja" aria-pressed="false">日本語</button>
+  </div>
+
+  <!-- 複製提示 Toast -->
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1090;">
+    <div id="copyToast" class="toast align-items-center text-bg-dark border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" data-i18n="copiedToast">已複製到剪貼簿</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const translations = {
+      "zh-Hant": {
+        siteTitle: "聖傑個人網站",
+        brandName: "聖傑個人網站",
+        navHome: "首頁",
+        navAbout: "關於我們",
+        navContact: "聯絡我們",
+        heroBadge: "PORTFOLIO · 個人作品集",
+        heroTitle: "聖傑個人網站",
+        heroSubtitle: "結合 3 年倉管收貨實務、電腦硬體裝修乙級／丙級證照，以及 C++、C#、PHP 程式開發能力的跨領域個人作品集。",
+        ctaAbout: "關於我們",
+        ctaContact: "聯絡我們",
+        statExpLabel: "倉管收貨經驗",
+        statExpValue: "3 年",
+        statGradLabel: "大學畢業年份",
+        statCertLabel: "硬體裝修證照",
+        statCertValue: "乙級 + 丙級",
+        aboutLabel: "ABOUT",
+        aboutTitle: "關於我們",
+        eduTitle: "學歷背景",
+        uniName: "勤益科技大學",
+        uniGrad: "畢業年份：2024",
+        hsName: "大甲高工",
+        hsDesc: "高中階段",
+        workTitle: "工作經歷",
+        companyName: "明昌國際",
+        roleName: "倉管員",
+        tenureText: "任職 3 年",
+        workDesc: "主要負責倉庫收貨作業、核對品項與數量，維持現場進出貨流暢與帳料一致。",
+        skillsTitle: "專屬技能",
+        skillsDesc: "具備多語言程式開發基礎，可支援工具開發、系統維護與自動化腳本應用。",
+        skillMore: "等程式語言",
+        certTitle: "專業證照",
+        certDesc: "熟稔電腦組裝、故障排除、系統建置與周邊硬體維護。",
+        certB: "電腦硬體裝修乙級",
+        certC: "電腦硬體裝修丙級",
+        contactLabel: "CONTACT",
+        contactTitle: "聯絡我們",
+        phoneLabel: "電話",
+        emailLabel: "電子郵件",
+        copyBtn: "複製",
+        formName: "姓名",
+        formEmail: "電子郵件",
+        formMessage: "訊息內容",
+        formSubmit: "送出訊息",
+        formSuccess: "感謝您的來信，訊息已於本機完成填寫確認（可直接寄信至 x132028@gmail.com）。",
+        copiedToast: "已複製到剪貼簿"
+      },
+      "en": {
+        siteTitle: "Sheng-Jie Personal Website",
+        brandName: "Sheng-Jie Personal Website",
+        navHome: "Home",
+        navAbout: "About",
+        navContact: "Contact",
+        heroBadge: "PORTFOLIO · PERSONAL SITE",
+        heroTitle: "Sheng-Jie Personal Website",
+        heroSubtitle: "A cross-disciplinary portfolio combining 3 years of warehouse receiving experience, Class B & C PC Hardware Assembly certifications, and C++, C#, and PHP skills.",
+        ctaAbout: "About",
+        ctaContact: "Contact",
+        statExpLabel: "Receiving Experience",
+        statExpValue: "3 Years",
+        statGradLabel: "Graduation Year",
+        statCertLabel: "Hardware Certs",
+        statCertValue: "Class B + C",
+        aboutLabel: "ABOUT",
+        aboutTitle: "About",
+        eduTitle: "Education",
+        uniName: "National Chin-Yi University of Technology",
+        uniGrad: "Graduated: 2024",
+        hsName: "National Dajia Senior High School",
+        hsDesc: "High School",
+        workTitle: "Work Experience",
+        companyName: "Ming Chang International",
+        roleName: "Warehouse Clerk",
+        tenureText: "3 Years Tenure",
+        workDesc: "Responsible for warehouse receiving, verifying items and quantities, and maintaining accurate inventory records.",
+        skillsTitle: "Core Skills",
+        skillsDesc: "Programming fundamentals across multiple languages for utility tools, maintenance, and automation.",
+        skillMore: "& More",
+        certTitle: "Certifications",
+        certDesc: "Experienced in PC assembly, troubleshooting, OS setup, and peripheral maintenance.",
+        certB: "PC Hardware Assembly (Class B)",
+        certC: "PC Hardware Assembly (Class C)",
+        contactLabel: "CONTACT",
+        contactTitle: "Contact",
+        phoneLabel: "Phone",
+        emailLabel: "Email",
+        copyBtn: "Copy",
+        formName: "Name",
+        formEmail: "Email",
+        formMessage: "Message",
+        formSubmit: "Send Message",
+        formSuccess: "Thank you for your message. Local validation succeeded (you can also email x132028@gmail.com directly).",
+        copiedToast: "Copied to clipboard"
+      },
+      "ja": {
+        siteTitle: "聖傑個人サイト",
+        brandName: "聖傑個人サイト",
+        navHome: "ホーム",
+        navAbout: "概要",
+        navContact: "お問い合わせ",
+        heroBadge: "PORTFOLIO · 個人サイト",
+        heroTitle: "聖傑個人サイト",
+        heroSubtitle: "3年間の倉庫入庫業務経験、PCハードウェア組立乙級・丙級資格、そしてC++・C#・PHPの開発スキルを併せ持つポートフォリオです。",
+        ctaAbout: "概要を見る",
+        ctaContact: "お問い合わせ",
+        statExpLabel: "入庫業務経験",
+        statExpValue: "3年",
+        statGradLabel: "大学卒業年",
+        statCertLabel: "ハードウェア資格",
+        statCertValue: "乙級 + 丙級",
+        aboutLabel: "ABOUT",
+        aboutTitle: "概要",
+        eduTitle: "学歴",
+        uniName: "勤益科技大学",
+        uniGrad: "卒業年：2024年",
+        hsName: "大甲高級工業職業学校",
+        hsDesc: "高校課程",
+        workTitle: "職歴",
+        companyName: "明昌国際",
+        roleName: "倉庫管理担当",
+        tenureText: "在籍3年",
+        workDesc: "倉庫での入庫作業、品目・数量の検品を担当し、現場の入出庫と在庫データの整合性を維持。",
+        skillsTitle: "スキル",
+        skillsDesc: "ツール開発、保守、自動化スクリプトに応用できるプログラミング基礎力を保有。",
+        skillMore: "ほか",
+        certTitle: "資格",
+        certDesc: "PC組立、障害切り分け、環境構築、周辺機器の保守に対応可能。",
+        certB: "コンピュータハードウェア組立 乙級",
+        certC: "コンピュータハードウェア組立 丙級",
+        contactLabel: "CONTACT",
+        contactTitle: "お問い合わせ",
+        phoneLabel: "電話",
+        emailLabel: "メール",
+        copyBtn: "コピー",
+        formName: "お名前",
+        formEmail: "メールアドレス",
+        formMessage: "お問い合わせ内容",
+        formSubmit: "送信する",
+        formSuccess: "ご入力ありがとうございます。ローカル確認が完了しました（x132028@gmail.com へ直接送信も可能です）。",
+        copiedToast: "クリップボードにコピーしました"
+      }
+    };
+
+    function applyLanguage(lang) {
+      const dict = translations[lang] || translations["zh-Hant"];
+      document.documentElement.lang = lang;
+      document.title = dict.siteTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll(".i18n-btn").forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      localStorage.setItem("shengjie_lang", lang);
+    }
+
+    document.querySelectorAll(".i18n-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    function copyText(text) {
+      navigator.clipboard?.writeText(text);
+      const toastEl = document.getElementById("copyToast");
+      const toast = bootstrap.Toast.getOrCreateInstance(toastEl);
+      toast.show();
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const form = e.target;
+      if (!form.checkValidity()) {
+        form.classList.add("was-validated");
+        return;
+      }
+      document.getElementById("formAlert").classList.remove("d-none");
+      form.reset();
+      form.classList.remove("was-validated");
+    });
+
+    // 初始化語系
+    const savedLang = localStorage.getItem("shengjie_lang") || "zh-Hant";
+    applyLanguage(savedLang);
+  </script>
+</body>
+</html>
